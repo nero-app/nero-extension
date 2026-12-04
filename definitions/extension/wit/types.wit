@@ -85,6 +85,50 @@ interface types {
         %type: option<string>,
     }
 
+    /// Represents the relationship between a series and a related series.
+    enum relation-type {
+        /// A direct continuation of the series.
+        sequel,
+        /// A series that precedes this one chronologically or narratively.
+        prequel,
+        /// A side story set within the same universe.
+        side-story,
+        /// The main series from which this one branches off.
+        parent-story,
+        /// A condensed recap or summary of the series.
+        summary,
+        /// An alternative version, retelling, or setting.
+        alternative,
+        /// A spin-off derived from the series.
+        spin-off,
+        /// An adaptation from or into another work.
+        adaptation,
+        /// Shares one or more characters with the series.
+        character,
+        /// Another relationship not covered by the variants above.
+        other,
+    }
+
+    /// Represents a series related to another series, along with the relationship type.
+    record related-series {
+        /// The related series.
+        series: series,
+        /// The relationship to the source series, if specified by the provider.
+        relation: option<relation-type>,
+    }
+
+    /// Represents a page of related series results, including pagination information.
+    record related-series-page {
+        /// List of related series on the current page.
+        series: list<related-series>,
+        /// The continuation token to use to fetch the next page. If this is
+        /// `none`, there are no more related series to fetch.
+        ///
+        /// The token is opaque and must be passed back unchanged to
+        /// `get-related-series` with the same `series-id`.
+        cursor: option<string>,
+    }
+
     /// Represents a page of series results, including pagination information.
     ///
     /// This record is particularly useful when the search results need to be broken down into multiple pages.

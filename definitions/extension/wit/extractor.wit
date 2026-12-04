@@ -3,7 +3,7 @@
 interface extractor {
     use types.{
         filter-category, search-filter, series-page,
-        series, episodes-page, video, error
+        series, related-series-page, episodes-page, video, error
     };
 
     /// Returns a list of available filters to use in the `search` method.
@@ -30,6 +30,18 @@ interface extractor {
     ///
     /// Fails with `error::not-found` if the identifier is not recognized.
     get-series-info: func(series-id: string) -> result<series, error>;
+
+    /// Retrieves a paginated list of series related to a given series, identified by its unique `series-id`.
+    ///
+    /// * `series-id`: The unique identifier for the series whose related entries are to be fetched.
+    /// * `cursor`: `none` to begin listing, or a cursor returned by the
+    ///   preceding call for the same `series-id`.
+    ///
+    /// Fails with `error::not-found` if the series identifier is not recognized.
+    get-related-series: func(
+        series-id: string,
+        cursor: option<string>
+    ) -> result<related-series-page, error>;
 
     /// Retrieves a paginated list of episodes for a given series, identified by its unique `series-id`.
     ///
