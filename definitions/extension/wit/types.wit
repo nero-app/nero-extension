@@ -50,12 +50,31 @@ interface types {
         magnet-uri(string),
     }
 
+    /// Represents a localized title paired with its BCP-47 language tag.
+    ///
+    /// For example, `("en", "Example Title")` or `("es", "Título de ejemplo")`.
+    type localized-title = tuple<string, string>;
+
+    /// Represents the collection of titles associated with a series.
+    record titles {
+        /// Primary or canonical title defined by the provider.
+        canonical: string,
+        /// Original title in its native language or script, if available.
+        original: option<string>,
+        /// Romanized or transliterated form of the original title, if available.
+        romanized: option<string>,
+        /// Localized titles for specific languages.
+        localized: list<localized-title>,
+        /// Additional alternative titles, synonyms, or abbreviations.
+        alternatives: list<string>,
+    }
+
     /// Represents a series with its basic details.
     record series {
         /// Unique identifier for the series.
         id: string,
-        /// Title of the series.
-        title: string,
+        /// Titles of the series.
+        titles: titles,
         /// The media resource from which the series poster image can be retrieved.
         ///
         /// This can be either an HTTP request or a magnet URI, depending on how the poster is distributed.
