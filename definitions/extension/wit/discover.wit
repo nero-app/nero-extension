@@ -1,0 +1,58 @@
+/// The `discover` interface provides curated and browsable views of series.
+///
+/// Content is organized into an ordered list of sections representing either
+/// highlighted series or browsable collections.
+interface discover {
+    use types.{series, series-page, media-resource, error};
+
+    /// A highlighted series, optionally paired with promotional artwork.
+    record spotlight {
+        /// The highlighted series.
+        series: series,
+
+        /// Promotional artwork for this spotlight, if available.
+        media-resource: option<media-resource>,
+    }
+
+    /// Metadata for a browsable collection of series.
+    record collection {
+        /// Unique identifier for the collection.
+        id: string,
+
+        /// Display title for the collection.
+        title: string,
+    }
+
+    /// A section within the discovery view.
+    variant section {
+        /// A small set of primary highlighted series.
+        ///
+        /// Intended for curated highlights rather than large lists; hosts may
+        /// truncate or ignore excessive items.
+        featured(list<series>),
+
+        /// A single highlighted series.
+        ///
+        /// Intended for occasional highlights rather than large sequences;
+        /// hosts may ignore excessive spotlight sections.
+        spotlight(spotlight),
+
+        /// A browsable collection whose series are retrieved on demand.
+        collection(collection),
+    }
+
+    /// Returns the ordered list of sections available for discovery.
+    get-sections: func() -> result<list<section>, error>;
+
+    /// Retrieves a paginated list of series belonging to a collection.
+    ///
+    /// * `collection-id`: The unique identifier of the collection.
+    /// * `cursor`: `none` to begin listing, or a cursor returned by the
+    ///   preceding call for the same `collection-id`.
+    ///
+    /// Fails with `error::not-found` if `collection-id` is not recognized.
+    get-collection: func(
+        collection-id: string,
+        cursor: option<string>
+    ) -> result<series-page, error>;
+}
