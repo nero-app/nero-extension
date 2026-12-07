@@ -7,6 +7,6 @@ name = "wasi:http"
 registry = "wasi.dev"
 
 [[packages.versions]]
-requirement = "=0.2.7"
-version = "0.2.7"
-digest = "sha256:aa143bca1ca1a119291e8c8f7edf747137195078527bcabd4213de24bb034f24"
+requirement = "=0.3.0"
+version = "0.3.0"
+digest = "sha256:92cd8f3730c00226dc15626a2e7b21834dd187fc221f09818720d228585bbbf7"
