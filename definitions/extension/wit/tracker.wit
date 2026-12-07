@@ -88,7 +88,7 @@ interface tracker {
     ///
     /// An empty tracker, or a state containing no entries, returns an empty
     /// page with no cursor.
-    list-entries: func(status: watch-status, cursor: option<string>) -> result<entries-page, error>;
+    list-entries: async func(status: watch-status, cursor: option<string>) -> result<entries-page, error>;
 
     /// Returns the tracked entry for a series.
     ///
@@ -99,7 +99,7 @@ interface tracker {
     ///
     /// Fails with `error::not-found` if the series identifier is not
     /// recognized.
-    get-entry: func(series-id: string) -> result<option<entry>, error>;
+    get-entry: async func(series-id: string) -> result<option<entry>, error>;
 
     /// Creates or replaces the tracked entry for a series.
     ///
@@ -116,7 +116,7 @@ interface tracker {
     /// corresponding canonical series in the resulting entry.
     ///
     /// Fails with `error::not-found` if the identifier is not recognized.
-    save-entry: func(
+    save-entry: async func(
         series-id: string,
         status: watch-status,
         details: entry-details,
@@ -131,5 +131,5 @@ interface tracker {
     ///
     /// Fails with `error::not-found` if the series identifier is not
     /// recognized.
-    remove-entry: func(series-id: string) -> result<_, error>;
+    remove-entry: async func(series-id: string) -> result<_, error>;
 }

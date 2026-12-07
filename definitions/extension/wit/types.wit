@@ -1,5 +1,5 @@
 interface types {
-    use wasi:http/types@0.2.7.{outgoing-request, error-code};
+    use wasi:http/types@0.3.0.{request, error-code};
 
     /// The set of errors that may be raised by extension interfaces.
     variant error {
@@ -36,7 +36,7 @@ interface types {
         /// This contains all the necessary information for issuing an HTTP request to retrieve
         /// a remote asset (such as a video, image, or metadata file), including the full request
         /// details (scheme, authority, path, headers, method, and optional body content).
-        http-request(outgoing-request),
+        http-request(request),
 
         /// A magnet URI used to identify and retrieve content from peer-to-peer networks.
         ///

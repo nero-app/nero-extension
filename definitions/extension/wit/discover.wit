@@ -42,7 +42,7 @@ interface discover {
     }
 
     /// Returns the ordered list of sections available for discovery.
-    get-sections: func() -> result<list<section>, error>;
+    get-sections: async func() -> result<list<section>, error>;
 
     /// Retrieves a paginated list of series belonging to a collection.
     ///
@@ -51,7 +51,7 @@ interface discover {
     ///   preceding call for the same `collection-id`.
     ///
     /// Fails with `error::not-found` if `collection-id` is not recognized.
-    get-collection: func(
+    get-collection: async func(
         collection-id: string,
         cursor: option<string>
     ) -> result<series-page, error>;

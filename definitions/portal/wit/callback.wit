@@ -9,8 +9,7 @@
 /// A host may have no way of being reached from outside itself. That is not
 /// exceptional, and callers are expected to carry on without.
 interface callback {
-    use wasi:clocks/monotonic-clock@0.2.7.{duration};
-    use wasi:io/poll@0.2.7.{pollable};
+    use wasi:clocks/types@0.3.0.{duration};
 
     /// Why a listener could not be established.
     variant listen-error {
@@ -58,7 +57,7 @@ interface callback {
         ///   `receive-error::expired`.
         ///
         /// Returns a listener, or the reason one could not be established.
-        listen: static func(timeout: duration) -> result<listener, listen-error>;
+        listen: static async func(timeout: duration) -> result<listener, listen-error>;
 
         /// Returns the absolute URI that must be used to reach this
         /// listener.
@@ -69,29 +68,7 @@ interface callback {
         /// has become ready.
         address: func() -> string;
 
-        /// Returns a pollable which becomes ready once a URI has been
-        /// delivered or the listener has given up. May be called more than
-        /// once; every pollable so returned becomes ready at the same moment.
-        ///
-        /// The pollable can be passed to `wasi:io/poll.poll` together with other
-        /// pollables, allowing other events to be observed without abandoning
-        /// the wait for a callback.
-        ///
-        /// The returned `pollable` is a child resource of this `listener` and
-        /// must be dropped before it. Dropping the `listener` while a child
-        /// pollable is still alive traps.
-        subscribe: func() -> pollable;
-
-        /// Returns the URI that was delivered, once the listener is ready.
-        ///
-        /// The outer `option` stands for readiness; callers can wait on it
-        /// becoming `some` using `subscribe`. The outer `result` allows the
-        /// value to be taken at most once: it is success on the first call in
-        /// which the outer option is `some`, and an error on every call after
-        /// that.
-        ///
-        /// The inner `result` represents either the URI that was delivered or
-        /// the reason nothing was delivered.
+        /// Waits for a URI to be delivered to this listener, or for it to give up.
         ///
         /// The URI is returned whole, with everything it carried, including
         /// any fragment. A fragment is not transmitted when a URI is fetched
@@ -101,6 +78,6 @@ interface callback {
         ///
         /// A listener takes delivery at most once. Further deliveries are not
         /// delivered through this listener.
-        get: func() -> option<result<result<string, receive-error>>>;
+        receive: async func() -> result<string, receive-error>;
     }
 }

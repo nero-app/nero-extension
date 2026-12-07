@@ -7,7 +7,7 @@ interface extractor {
     };
 
     /// Returns a list of available filters to use in the `search` method.
-    filters: func() -> result<list<filter-category>, error>;
+    filters: async func() -> result<list<filter-category>, error>;
 
     /// Searches for series based on a query string, an optional cursor, and a list of filters.
     ///
@@ -18,7 +18,7 @@ interface extractor {
     ///
     /// Returns a `series-page` if successful, or an `error` describing why the
     /// search could not be completed.
-    search: func(
+    search: async func(
         query: string,
         cursor: option<string>,
         filters: list<search-filter>
@@ -29,7 +29,7 @@ interface extractor {
     /// * `series-id`: The unique identifier for the series to retrieve information about.
     ///
     /// Fails with `error::not-found` if the identifier is not recognized.
-    get-series-info: func(series-id: string) -> result<series, error>;
+    get-series-info: async func(series-id: string) -> result<series, error>;
 
     /// Retrieves a paginated list of series related to a given series, identified by its unique `series-id`.
     ///
@@ -38,7 +38,7 @@ interface extractor {
     ///   preceding call for the same `series-id`.
     ///
     /// Fails with `error::not-found` if the series identifier is not recognized.
-    get-related-series: func(
+    get-related-series: async func(
         series-id: string,
         cursor: option<string>
     ) -> result<related-series-page, error>;
@@ -51,7 +51,7 @@ interface extractor {
     ///
     /// Fails with `error::not-found` if the series identifier is not
     /// recognized.
-    get-series-episodes: func(
+    get-series-episodes: async func(
         series-id: string,
         cursor: option<string>
     ) -> result<episodes-page, error>;
@@ -63,7 +63,7 @@ interface extractor {
     ///
     /// Fails with `error::not-found` if the series or episode identifier is
     /// not recognized.
-    get-series-videos: func(
+    get-series-videos: async func(
         series-id: string,
         episode-id: string
     ) -> result<list<video>, error>;

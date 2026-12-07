@@ -23,5 +23,5 @@ interface opener {
     /// host with nothing to hand URIs to always returns it. A caller that
     /// needs the URI to be reached should fall back to presenting it and
     /// letting the person open it themselves.
-    open: func(uri: string) -> bool;
+    open: async func(uri: string) -> bool;
 }

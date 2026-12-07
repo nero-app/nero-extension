@@ -11,8 +11,6 @@
 /// the request, that the host could not present it, or that the host declined to
 /// do so. Callers must treat an unanswered request as an ordinary outcome.
 interface interaction {
-    use wasi:io/poll@0.2.7.{pollable};
-
     /// How important an interaction is. A host may use this to decide how, or
     /// whether, to present it.
     enum severity {
@@ -63,7 +61,7 @@ interface interaction {
     /// request. A caller that requires a particular form must check the value
     /// itself, and may ask again with a `description` explaining what was
     /// wrong.
-    request-text: func(request: text-request) -> option<string>;
+    request-text: async func(request: text-request) -> option<string>;
 
     /// One of the answers offered by a selection request.
     record choice-item {
@@ -110,7 +108,7 @@ interface interaction {
     /// order is unspecified. The list contains at most one index when
     /// `request.allow-multiple` is unset. Whether an answered request may
     /// contain no selected choices is determined by the host.
-    request-selection: func(request: selection-request) -> option<list<u32>>;
+    request-selection: async func(request: selection-request) -> option<list<u32>>;
 
     /// States something without asking for anything.
     ///
@@ -160,22 +158,12 @@ interface interaction {
         /// continues.
         report: func(message: option<string>, percent: option<u8>);
 
-        /// Returns a pollable which becomes ready once the work has been asked
-        /// to stop. May be called more than once; every pollable so returned
-        /// becomes ready at the same moment.
+        /// Waits until the work has been asked to stop.
         ///
         /// Nothing is interrupted, and the work is not asked to stop again.
         /// The caller observes this and stops of its own accord, so that it
         /// can release what it holds. A caller that ignores it is not obliged
         /// to stop.
-        ///
-        /// The pollable can be waited on together with whatever else the
-        /// caller is waiting for, so that cancellation is noticed without
-        /// abandoning the wait.
-        ///
-        /// The returned `pollable` is a child resource of this `progress` and
-        /// must be dropped before it. Dropping the `progress` while a child
-        /// pollable is still alive traps.
-        subscribe-cancellation: func() -> pollable;
+        wait-cancellation: async func();
     }
 }
